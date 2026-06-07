@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memsweep"
+version = "0.1.0"
+description = "A Claude-aware terminal memory monitor that safely reclaims idle RAM."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Karthik Gowda" }]
+keywords = ["memory", "monitor", "tui", "macos", "claude-code", "psutil", "textual"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "psutil>=5.9",
+    "textual>=0.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/l69d/memsweep"
+Repository = "https://github.com/l69d/memsweep"
+Issues = "https://github.com/l69d/memsweep/issues"
+
+[project.scripts]
+memsweep = "memsweep.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["memsweep*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
